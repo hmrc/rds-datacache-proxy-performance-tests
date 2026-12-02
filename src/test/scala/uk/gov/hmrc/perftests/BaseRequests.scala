@@ -22,7 +22,7 @@ trait BaseRequests extends ServicesConfiguration {
 
   val authBaseUrl: String     = baseUrlFor("auth-login-api")
   val authLoginApiUrl: String = s"$authBaseUrl/government-gateway/session/login"
-  val rdsHost: String       = baseUrlFor("rds-datacache-proxy")
-  val rdsCisUrl                = s"$rdsHost/rds-datacache-proxy/cis"
+  val rdsHost: String         = baseUrlFor("rds-datacache-proxy")
+  val rdsCisUrl               = s"$rdsHost/rds-datacache-proxy/cis"
 
 }

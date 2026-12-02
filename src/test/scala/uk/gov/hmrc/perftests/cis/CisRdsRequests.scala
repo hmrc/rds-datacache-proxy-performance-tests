@@ -27,11 +27,11 @@ object CisRdsRequests extends ServicesConfiguration with BaseRequests {
   private val useStub: Boolean =
     sys.props.get("useStub").exists(_.toBoolean)
 
-  val getCisTaxpayerUrl: String =
+  val getCisTaxpayerUrl: String      =
     if (useStub)
       s"$rdsHost/rds-datacache-proxy/cis-taxpayer"
     else
-      s"$rdsHost/rds-datacache-proxy/cis/"
+      s"$rdsHost/rds-datacache-proxy/cis"
   val getClientListStatusUrl: String = s"$rdsCisUrl/client-list-status"
   val getClientListUrl: String       = s"$rdsCisUrl/client-list"
   val hasClientUrl: String           = s"$rdsCisUrl/has-client"
@@ -77,8 +77,8 @@ object CisRdsRequests extends ServicesConfiguration with BaseRequests {
       .body(
         StringBody(
           """{
-            |  "taxOfficeNumber": "754",
-            |  "taxOfficeReference": "EZ10800"
+            |  "taxOfficeNumber": "871",
+            |  "taxOfficeReference": "GZ00032"
             |}""".stripMargin
         )
       )

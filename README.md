@@ -1,8 +1,6 @@
-**This is a template README.md.  Be sure to update this with project specific content that describes your performance test project.**
-
 # rds-datacache-proxy-performance-tests
 
-Performance test suite for the `<digital service name>`, using [performance-test-runner](https://github.com/hmrc/performance-test-runner) under the hood.
+Performance test suite for the `rds-datacache-proxy`, using [performance-test-runner](https://github.com/hmrc/performance-test-runner) under the hood.
 
 ## Pre-requisites
 
@@ -10,11 +8,20 @@ Performance test suite for the `<digital service name>`, using [performance-test
 
 Start Mongo Docker container following instructions from the [MDTP Handbook](https://docs.tax.service.gov.uk/mdtp-handbook/documentation/developer-set-up/set-up-mongodb.html).
 
-Start `PLATFORM_TEST_EXAMPLE_UI_TESTS` services as follows:
+Start `RDS_DATACACHE_PROXY` services as follows:
 
 ```bash
-sm2 --start PLATFORM_TEST_EXAMPLE_UI_TESTS
+sm2 --start RDS_DATACACHE_PROXY
 ```
+
+### Adding and configuring the tests for different services
+This is API only performance test repo for rds-datacache-proxy microservice and its interaction with RDS DATACACHE Oracle DB
+
+To setup your tests:
+1. Add your service's auth login stub payload in AuthLoginRequests
+2. Create new folder in parent folder uk/gov/hmrc/perftests/ for your service and create Object with the API requests
+3. Create Simulation Trait for your service in uk/gov/hmrc/perftests/simulation and update FormpSimulation.scala 
+4. Update BaseRequests, journeys.conf as per requirement
 
 ### Logging
 
