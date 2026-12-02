@@ -39,5 +39,5 @@ trait CisRdsAPI extends PerformanceTestRunner with BaseRequests {
     "CIS RDS Datacache Proxy read requests"
   ) withActions (
     cisRdsDatacache: _*
-    )
+  )
 }
