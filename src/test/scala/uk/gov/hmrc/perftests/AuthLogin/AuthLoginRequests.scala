@@ -63,4 +63,62 @@ object AuthLoginRequests extends ServicesConfiguration with BaseRequests {
        |}
        |""".stripMargin
   }
+
+  def authPayloadNddsIndividual: String = {
+    val CredIdLength = 16
+    val credId       = Random.alphanumeric.take(CredIdLength).mkString
+
+    s"""
+       |{
+       |  "credId": "$credId",
+       |  "credentialStrength": "strong",
+       |  "confidenceLevel": 50,
+       |  "credentialRole": "User",
+       |  "affinityGroup": "Individual",
+       |  "email": "user@test.com",
+       |  "excludeGnapToken": true,
+       |  "enrolments": [
+       |    {
+       |      "key": "IR-SA",
+       |      "identifiers": [
+       |        {
+       |          "key": "UTR",
+       |          "value": "123456"
+       |        }
+       |      ],
+       |      "state": "Activated"
+       |    }
+       |  ]
+       |}
+       |""".stripMargin
+  }
+
+  def authPayloadCharitiesAgent: String = {
+    val CredIdLength = 16
+    val credId       = Random.alphanumeric.take(CredIdLength).mkString
+
+    s"""
+       |{
+       |  "credId": "$credId",
+       |  "credentialStrength": "strong",
+       |  "confidenceLevel": 50,
+       |  "credentialRole": "User",
+       |  "affinityGroup": "Agent",
+       |  "email": "user@test.com",
+       |  "excludeGnapToken": true,
+       |  "enrolments": [
+       |    {
+       |      "key": "HMRC-CHAR-AGENT",
+       |      "identifiers": [
+       |        {
+       |          "key": "AGENTCHARID",
+       |          "value": "93100000323698"
+       |        }
+       |      ],
+       |      "state": "Activated"
+       |    }
+       |  ]
+       |}
+       |""".stripMargin
+  }
 }

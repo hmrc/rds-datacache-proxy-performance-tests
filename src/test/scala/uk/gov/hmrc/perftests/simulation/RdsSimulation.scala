@@ -18,7 +18,7 @@ package uk.gov.hmrc.perftests.simulation
 
 import uk.gov.hmrc.performance.simulation.PerformanceTestRunner
 
-class RdsSimulation extends PerformanceTestRunner with CisRdsAPI {
+class RdsSimulation extends PerformanceTestRunner with CisRdsAPI with NddsRdsAPI with CharitiesRdsAPI {
   runSimulation()
 
 }
