@@ -6,10 +6,9 @@ import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
 import uk.gov.hmrc.perftests.BaseRequests
 
-
 object CharitiesRdsRequests extends ServicesConfiguration with BaseRequests {
   val getAgentNameUrl = s"$rdsCharitiesUrl/agents/93100000323698"
-  val getOrgNameUrl = s"$rdsCharitiesUrl/organisations/AB11262"
+  val getOrgNameUrl   = s"$rdsCharitiesUrl/organisations/AB11262"
 
   def commonHeaders: Map[CharSequence, String] = Map(
     HttpHeaderNames.Authorization -> "#{bearerToken}",
@@ -23,7 +22,7 @@ object CharitiesRdsRequests extends ServicesConfiguration with BaseRequests {
       .headers(commonHeaders)
       .check(status.is(200))
 
-  val getOrganisationName: HttpRequestBuilder=
+  val getOrganisationName: HttpRequestBuilder =
     http("GET Organisation name")
       .get(getOrgNameUrl)
       .headers(commonHeaders)

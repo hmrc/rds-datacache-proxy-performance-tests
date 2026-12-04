@@ -17,7 +17,7 @@ trait CharitiesRdsAPI extends PerformanceTestRunner with BaseRequests {
   setup(
     "charities-rds-datacache",
     "Charities RDS Datacache Proxy Requests"
-  ) withActions(
+  ) withActions (
     charitiesRdsDatacache: _*
   )
 }
