@@ -25,4 +25,5 @@ trait BaseRequests extends ServicesConfiguration {
   val rdsHost: String         = baseUrlFor("rds-datacache-proxy")
   val rdsCisUrl               = s"$rdsHost/rds-datacache-proxy/cis"
   val rdsNddsUrl              = s"$rdsHost/rds-datacache-proxy/direct-debits"
+  val rdsCharitiesUrl         = s"$rdsHost/rds-datacache-proxy/charities"
 }
